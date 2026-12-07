@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 
 class ContentBlock extends Model
 {
@@ -20,6 +20,16 @@ class ContentBlock extends Model
 
     protected $casts = [
         'data' => 'array',
+    ];
+
+    /**
+     * Дефолт для колонки group: без него на новых записях Eloquent принимает
+     * статический метод group() за связь и падает при чтении атрибута.
+     *
+     * @var array<string, string>
+     */
+    protected $attributes = [
+        'group' => '',
     ];
 
     public static function group(string $group): Collection

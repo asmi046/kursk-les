@@ -30,6 +30,7 @@ class DatabaseSeeder extends Seeder
             RealProductSeeder::class,
             CategorySeeder::class,
             CategoryProductSeeder::class,
+            AdminUserSeeder::class,
         ]);
     }
 }
