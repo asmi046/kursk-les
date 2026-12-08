@@ -22,6 +22,7 @@ use App\MoonShine\Resources\User\UserResource;
 use Illuminate\Support\ServiceProvider;
 use MoonShine\Contracts\Core\DependencyInjection\CoreContract;
 use MoonShine\Laravel\DependencyInjection\MoonShineConfigurator;
+use MoonShine\Support\Enums\Ability;
 
 class MoonShineServiceProvider extends ServiceProvider
 {
@@ -30,6 +31,13 @@ class MoonShineServiceProvider extends ServiceProvider
      */
     public function boot(CoreContract $core): void
     {
+        moonshineConfig()->authorizationRules(
+            static fn (mixed $resource, mixed $user, Ability $ability, mixed $item): bool => ! (
+                $resource instanceof ContactResource
+                && \in_array($ability, [Ability::DELETE, Ability::MASS_DELETE], true)
+            )
+        );
+
         $core
             ->resources([
                 // Каталог

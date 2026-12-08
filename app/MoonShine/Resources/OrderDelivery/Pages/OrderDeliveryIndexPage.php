@@ -32,4 +32,17 @@ class OrderDeliveryIndexPage extends IndexPage
             Text::make('Адрес ПВЗ', 'pickup_point_address'),
         ];
     }
+
+    /**
+     * @return list<FieldContract>
+     */
+    protected function filters(): iterable
+    {
+        return [
+            BelongsTo::make('Заказ', 'order', 'name'),
+            Text::make('Провайдер', 'provider'),
+            Text::make('Способ', 'method'),
+            Text::make('Город', 'city'),
+        ];
+    }
 }

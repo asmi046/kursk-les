@@ -36,4 +36,18 @@ class OrderIndexPage extends IndexPage
             Date::make('Создан', 'created_at')->format('d.m.Y H:i')->sortable(),
         ];
     }
+
+    /**
+     * @return list<FieldContract>
+     */
+    protected function filters(): iterable
+    {
+        return [
+            Text::make('Имя', 'name'),
+            Text::make('Телефон', 'phone'),
+            Text::make('E-mail', 'email'),
+            Text::make('Статус оплаты', 'payment_status_text'),
+            Date::make('Дата создания', 'created_at')->format('Y-m-d'),
+        ];
+    }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\MoonShine\Resources\OrderDelivery\Pages;
 
+use App\Models\OrderDelivery;
 use App\MoonShine\Resources\OrderDelivery\OrderDeliveryResource;
 use MoonShine\Contracts\UI\FieldContract;
 use MoonShine\Laravel\Fields\Relationships\BelongsTo;
@@ -11,6 +12,7 @@ use MoonShine\Laravel\Pages\Crud\DetailPage;
 use MoonShine\UI\Fields\ID;
 use MoonShine\UI\Fields\Json;
 use MoonShine\UI\Fields\Number;
+use MoonShine\UI\Fields\Preview;
 use MoonShine\UI\Fields\Text;
 
 /**
@@ -37,7 +39,10 @@ class OrderDeliveryDetailPage extends DetailPage
             Text::make('Улица', 'street'),
             Text::make('Дом', 'house'),
             Text::make('Квартира', 'apartment'),
-            Json::make('Сырые данные', 'raw_data')->keyValue(),
+            Preview::make('Сырые данные', 'raw_data', static fn (OrderDelivery $item): string => (string) json_encode(
+                $item->raw_data,
+                JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE
+            )),
         ];
     }
 }

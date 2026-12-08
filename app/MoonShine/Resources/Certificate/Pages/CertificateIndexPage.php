@@ -27,4 +27,14 @@ class CertificateIndexPage extends IndexPage
             Number::make('Порядок', 'order')->sortable(),
         ];
     }
+
+    /**
+     * @return list<FieldContract>
+     */
+    protected function filters(): iterable
+    {
+        return [
+            Number::make('Порядок', 'order'),
+        ];
+    }
 }

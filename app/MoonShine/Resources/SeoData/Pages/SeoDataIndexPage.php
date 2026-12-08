@@ -27,4 +27,16 @@ class SeoDataIndexPage extends IndexPage
             Text::make('Заголовок страницы', 'page_title'),
         ];
     }
+
+    /**
+     * @return list<FieldContract>
+     */
+    protected function filters(): iterable
+    {
+        return [
+            Text::make('URL', 'url'),
+            Text::make('SEO title', 'seo_title'),
+            Text::make('Заголовок страницы', 'page_title'),
+        ];
+    }
 }

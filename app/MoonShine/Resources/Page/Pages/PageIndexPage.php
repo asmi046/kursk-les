@@ -26,4 +26,15 @@ class PageIndexPage extends IndexPage
             Text::make('Slug', 'slug'),
         ];
     }
+
+    /**
+     * @return list<FieldContract>
+     */
+    protected function filters(): iterable
+    {
+        return [
+            Text::make('Название', 'title'),
+            Text::make('Slug', 'slug'),
+        ];
+    }
 }

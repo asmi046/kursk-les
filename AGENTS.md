@@ -194,16 +194,22 @@ middleware `web`. Имена: `home`, `contacts`, `restaurant-offer`, `catalog`,
 - Пакеты: `moonshine/moonshine ^4.0`, `moonshine/ru` (русификация, локаль задана в
   `config/moonshine.php` → `'locale' => 'ru'`), `moonshine/tinymce` (поле `TinyMce`
   для html-описаний; нужен `TINYMCE_TOKEN` в `.env` — бесплатный ключ tiny.cloud).
-- Админка живёт на `/admin`, вход по email/паролю (`moonshine_users`, гард moonshine).
+- Админка живёт на `/les_admin_panel` (префикс в `config/moonshine.php` → `prefix`),
+  вход по email/паролю (`moonshine_users`, гард moonshine).
   Тестовый админ создаётся `AdminUserSeeder` (входит в `DatabaseSeeder`):
   `asmi046@gmail.com` / `123`.
 - Ресурсы — `app/MoonShine/Resources/{Model}/{Model}Resource.php` + страницы в
   `Pages/` (Index/Form/Detail), регистрируются в `App\Providers\MoonShineServiceProvider`.
-  Меню строится автоматически из атрибутов ресурсов: `#[Group('…', 'иконка')]`,
-  `#[Order(n)]`, `#[Icon('…')]` (иконки — heroicons). Группы: Каталог (товары,
-  категории), Заказы (заказы, позиции, доставка), Контент (страницы, текстовые
-  блоки, проекты, сертификаты, меню), SEO, Настройки (контакты, пользователи сайта),
-  Система (пользователи и роли админки).
+  Меню админки задано **вручную** в `App\MoonShine\Layouts\MoonShineLayout::menu()`
+  (атрибуты `#[Group]`/`#[Order]` на ресурсах при этом игнорируются — автозагрузка
+  меню не используется). Группы (`MenuGroup`): Товары (товары, категории),
+  Заказы (заказы, позиции, доставка), Контент (меню сайта, проекты, страницы,
+  сертификаты, SEO-данные), Настройки (текстовые блоки, контакты), Система
+  (пользователи и роли админки — из `parent::menu()`). Ресурс «Пользователи
+  сайта» в меню не выводится (доступен по прямому URL). В «Контактах»
+  удаление запрещено правилом `authorizationRules()` в
+  `MoonShineServiceProvider` (создание и редактирование доступны). Фильтры на
+  index-страницах заданы методом `filters()` в `*/Pages/*IndexPage.php`.
 - Особенности: у связей `BelongsTo/HasMany/HasOne` в полях ресурсов resource
   передаётся явно (`resource: XxxResource::class`), иначе FieldException.
   В `ContentBlock` колонка `group` конфликтует со статическим методом `group()` —

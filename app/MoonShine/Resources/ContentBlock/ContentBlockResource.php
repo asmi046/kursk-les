@@ -18,7 +18,7 @@ use MoonShine\Support\Attributes\Icon;
  * @extends ModelResource<ContentBlock, ContentBlockIndexPage, ContentBlockFormPage, ContentBlockDetailPage>
  */
 #[Icon('rectangle-stack')]
-#[Group('Контент', 'document-duplicate')]
+#[Group('Настройки', 'cog-6-tooth')]
 #[Order(7)]
 class ContentBlockResource extends ModelResource
 {

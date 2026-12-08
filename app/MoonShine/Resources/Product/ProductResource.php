@@ -18,7 +18,7 @@ use MoonShine\Support\Attributes\Icon;
  * @extends ModelResource<Product, ProductIndexPage, ProductFormPage, ProductDetailPage>
  */
 #[Icon('cube')]
-#[Group('Каталог', 'shopping-cart')]
+#[Group('Товары', 'shopping-cart')]
 #[Order(1)]
 class ProductResource extends ModelResource
 {

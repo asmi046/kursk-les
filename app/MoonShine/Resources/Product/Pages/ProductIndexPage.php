@@ -10,6 +10,7 @@ use MoonShine\Laravel\Pages\Crud\IndexPage;
 use MoonShine\UI\Fields\ID;
 use MoonShine\UI\Fields\Image;
 use MoonShine\UI\Fields\Number;
+use MoonShine\UI\Fields\Select;
 use MoonShine\UI\Fields\Switcher;
 use MoonShine\UI\Fields\Text;
 
@@ -34,6 +35,30 @@ class ProductIndexPage extends IndexPage
             Number::make('Старая цена', 'old_price'),
             Switcher::make('Ручка', 'handle_exist'),
             Switcher::make('Ржавчина', 'rust_exist'),
+        ];
+    }
+
+    /**
+     * @return list<FieldContract>
+     */
+    protected function filters(): iterable
+    {
+        return [
+            Text::make('Название', 'title'),
+            Text::make('Модель', 'model'),
+            Select::make('Материал', 'material')->options([
+                'Дуб' => 'Дуб',
+                'Ясень' => 'Ясень',
+                'Бук' => 'Бук',
+            ]),
+            Select::make('Ручка', 'handle_exist')->options([
+                '1' => 'Есть',
+                '0' => 'Нет',
+            ]),
+            Select::make('Ржавчина', 'rust_exist')->options([
+                '1' => 'Есть',
+                '0' => 'Нет',
+            ]),
         ];
     }
 }

@@ -18,7 +18,7 @@ use MoonShine\Support\Attributes\Icon;
  * @extends ModelResource<SeoData, SeoDataIndexPage, SeoDataFormPage, SeoDataDetailPage>
  */
 #[Icon('magnifying-glass')]
-#[Group('SEO', 'magnifying-glass')]
+#[Group('Контент', 'document-duplicate')]
 #[Order(11)]
 class SeoDataResource extends ModelResource
 {

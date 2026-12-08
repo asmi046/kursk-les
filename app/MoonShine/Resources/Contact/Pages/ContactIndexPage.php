@@ -27,4 +27,15 @@ class ContactIndexPage extends IndexPage
             Text::make('Значение', 'value'),
         ];
     }
+
+    /**
+     * @return list<FieldContract>
+     */
+    protected function filters(): iterable
+    {
+        return [
+            Text::make('Ключ', 'name'),
+            Text::make('Название', 'title'),
+        ];
+    }
 }

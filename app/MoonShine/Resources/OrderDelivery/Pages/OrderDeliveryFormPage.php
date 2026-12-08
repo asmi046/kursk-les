@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\MoonShine\Resources\OrderDelivery\Pages;
 
+use App\Models\OrderDelivery;
 use App\MoonShine\Resources\OrderDelivery\OrderDeliveryResource;
 use MoonShine\Contracts\Core\TypeCasts\DataWrapperContract;
 use MoonShine\Contracts\UI\ComponentContract;
@@ -14,6 +15,7 @@ use MoonShine\UI\Components\Layout\Box;
 use MoonShine\UI\Fields\ID;
 use MoonShine\UI\Fields\Json;
 use MoonShine\UI\Fields\Number;
+use MoonShine\UI\Fields\Preview;
 use MoonShine\UI\Fields\Text;
 
 /**
@@ -41,7 +43,10 @@ class OrderDeliveryFormPage extends FormPage
                 Text::make('Улица', 'street'),
                 Text::make('Дом', 'house'),
                 Text::make('Квартира', 'apartment'),
-                Json::make('Сырые данные', 'raw_data')->keyValue()->vertical(),
+                Preview::make('Сырые данные', 'raw_data', static fn (OrderDelivery $item): string => (string) json_encode(
+                    $item->raw_data,
+                    JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE
+                )),
             ]),
         ];
     }

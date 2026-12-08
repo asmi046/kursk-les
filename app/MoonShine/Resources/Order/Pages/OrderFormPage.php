@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace App\MoonShine\Resources\Order\Pages;
 
 use App\MoonShine\Resources\Order\OrderResource;
+use App\MoonShine\Resources\OrderDelivery\OrderDeliveryResource;
 use App\MoonShine\Resources\OrderItem\OrderItemResource;
 use MoonShine\Contracts\Core\TypeCasts\DataWrapperContract;
 use MoonShine\Contracts\UI\ComponentContract;
 use MoonShine\Contracts\UI\FieldContract;
 use MoonShine\Laravel\Fields\Relationships\HasMany;
+use MoonShine\Laravel\Fields\Relationships\HasOne;
 use MoonShine\Laravel\Pages\Crud\FormPage;
 use MoonShine\UI\Components\Layout\Box;
 use MoonShine\UI\Fields\Email;
@@ -50,6 +52,17 @@ class OrderFormPage extends FormPage
                         Text::make('Цвет', 'color'),
                         Number::make('Цена', 'price')->step(0.01),
                         Number::make('Кол-во', 'quantity'),
+                    ]),
+                HasOne::make('Доставка', 'delivery', resource: OrderDeliveryResource::class)
+                    ->fields([
+                        Text::make('Провайдер', 'provider'),
+                        Text::make('Способ', 'method'),
+                        Number::make('Цена', 'price')->step(0.01),
+                        Text::make('Город', 'city'),
+                        Text::make('Адрес ПВЗ', 'pickup_point_address'),
+                        Text::make('Улица', 'street'),
+                        Text::make('Дом', 'house'),
+                        Text::make('Квартира', 'apartment'),
                     ]),
             ]),
         ];

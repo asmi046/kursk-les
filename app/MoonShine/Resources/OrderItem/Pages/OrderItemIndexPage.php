@@ -31,4 +31,16 @@ class OrderItemIndexPage extends IndexPage
             Number::make('Кол-во', 'quantity'),
         ];
     }
+
+    /**
+     * @return list<FieldContract>
+     */
+    protected function filters(): iterable
+    {
+        return [
+            BelongsTo::make('Заказ', 'order', 'name'),
+            Text::make('Товар', 'product_name'),
+            Text::make('Цвет', 'color'),
+        ];
+    }
 }
