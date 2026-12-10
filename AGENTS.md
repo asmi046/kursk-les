@@ -175,8 +175,13 @@ middleware `web`. Имена: `home`, `contacts`, `restaurant-offer`, `catalog`,
 - Оформление: `CheckoutRequest` → `CheckoutData`/`DeliveryData` (DTO) → `OrderService::checkout`
   (транзакция, `DB::afterCommit` → событие `OrderCreated`). Оповещения — queued listener
   `SendOrderEmail` на адреса из `ORDER_NOTIFY_EMAILS` (`config/order.php`, массив).
-- ОПЛАТА (YooKassa) закомментирована в `CheckoutController`/`OrderService`/`routes/cart.php`
-  до подключения боевых доступов (см. инструкции в комментариях).
+- ОПЛАТА (YooKassa): SDK `yoomoney/yookassa-sdk-php`, конфиг `config/yookassa.php`
+  (`YOOKASSA_SHOP_ID`, `YOOKASSA_SECRET_KEY`, `YOOKASSA_RETURN_URL`,
+  `YOOKASSA_RECEIPT_ENABLED`, `YOOKASSA_VAT_CODE`), сервис `YooKassaService`.
+  При заданных ключах `OrderService` создаёт платёж внутри транзакции и возвращает
+  `payment_url` в ответе `/cart/api/checkout` (без ключей заказ оформляется без оплаты).
+  Webhook `/pay_hook` (`PayController::hook`, исключён из CSRF в `bootstrap/app.php`)
+  подтягивает актуальный статус платежа через API и обновляет `orders.payment_status`.
 - Pay-иконки: цветные — в корзине (data-pay-icons из `cart/index.blade.php`), монохромные —
   компонент `x-pay-icons` в `.site-footer__contacts`. Стили — `public/scss/_cart.scss`.
 - ВАЖНО: `bootstrap/app.php` `shouldRenderJsonWhen` должен включать `cart/api/*` и `delivery/*`,

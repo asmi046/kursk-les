@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Order extends Model
 {
+    public ?string $paymentUrl = null;
+
     public $fillable = [
         'name',
         'phone',

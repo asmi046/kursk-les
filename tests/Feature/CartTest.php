@@ -169,3 +169,43 @@ test('checkout dispatches order created event', function () {
 
     Event::assertDispatched(OrderCreated::class);
 });
+
+test('thanks page displays order summary and payment status', function () {
+    $product = makeProduct(['price' => 1000]);
+
+    $this->postJson('/cart/api/add', ['product_id' => $product->id, 'color' => 'Графит', 'quantity' => 2]);
+
+    $this->postJson('/cart/api/checkout', [
+        'name' => 'Иван Иванов',
+        'phone' => '+7 900 000-00-00',
+        'email' => 'ivan@example.com',
+        'delivery' => [
+            'method' => 'pickup_point',
+            'price' => 350,
+            'city' => 'Москва',
+            'pickup_point_id' => 'MSK123',
+            'pickup_point_address' => 'ул. Тверская, 1',
+            'raw_data' => ['tariff' => ['tariff_code' => 136]],
+        ],
+        'items' => [
+            ['product_id' => $product->id, 'color' => 'Графит', 'quantity' => 2],
+        ],
+    ])->assertOk();
+
+    $order = Order::sole();
+    $order->forceFill(['payment_status' => 'succeeded', 'payment_status_text' => 'Оплачен'])->save();
+
+    $this->get("/cart/thanks?order_id={$order->id}")
+        ->assertOk()
+        ->assertSee('Спасибо за заказ!')
+        ->assertSee("Заказ №{$order->id}")
+        ->assertSee('Тестовая доска')
+        ->assertSee('2 350 ₽')
+        ->assertSee('Оплачен');
+});
+
+test('thanks page works without order id', function () {
+    $this->get('/cart/thanks')
+        ->assertOk()
+        ->assertSee('Спасибо за заказ!');
+});

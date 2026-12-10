@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Order;
 use Illuminate\View\View;
 
 class CartPageController extends Controller
@@ -13,6 +14,15 @@ class CartPageController extends Controller
 
     public function thanks(): View
     {
-        return view('cart.thanks', ['orderId' => (int) request('order_id')]);
+        $orderId = (int) request('order_id');
+
+        $order = $orderId > 0
+            ? Order::with('items', 'delivery')->find($orderId)
+            : null;
+
+        return view('cart.thanks', [
+            'order' => $order,
+            'orderId' => $order?->id ?? $orderId,
+        ]);
     }
 }

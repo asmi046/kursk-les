@@ -279,12 +279,11 @@ async function submit() {
             })),
         });
 
-        /*
-        |------------------------------------------------------------------
-        | ОПЛАТА (YooKassa): после подключения заменить на переход
-        | window.location.href = result.payment_url;
-        |------------------------------------------------------------------
-        */
+        if (result.payment_url) {
+            window.location.href = result.payment_url;
+            return;
+        }
+
         window.location.href = `/cart/thanks?order_id=${result.order_id}`;
     } catch (error) {
         if (error.errors && Object.keys(error.errors).length > 0) {

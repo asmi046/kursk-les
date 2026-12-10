@@ -10,6 +10,10 @@ use Illuminate\Support\Facades\DB;
 
 class OrderService
 {
+    public function __construct(
+        private readonly YooKassaService $yooKassa,
+    ) {}
+
     /**
      * Оформить заказ: заказ + позиции + доставка в одной транзакции.
      */
@@ -73,18 +77,10 @@ class OrderService
 
             $order->delivery()->create($deliveryAttributes);
 
-            /*
-            |----------------------------------------------------------------------
-            | ОПЛАТА (YooKassa) — закомментировано до подключения боевых доступов.
-            |
-            | После регистрации в YooKassa:
-            |   1. composer require yoomoney/yookassa-sdk-php
-            |   2. добавить config/yookassa.php и YooKassaService (образец —
-            |      app/Services/YooKassaService.php в проекте 1_voentorg_laravel);
-            |   3. здесь зарегистрировать платёж и записать payment_id;
-            |   4. раскомментировать роут pay_hook и исключение CSRF для него.
-            |----------------------------------------------------------------------
-            */
+            if ($this->yooKassa->isConfigured()) {
+                $payment = $this->yooKassa->createPayment($order);
+                $order->paymentUrl = $payment->getConfirmation()?->getConfirmationUrl();
+            }
 
             DB::afterCommit(function () use ($order) {
                 event(new OrderCreated($order));

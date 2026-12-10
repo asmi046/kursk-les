@@ -4,6 +4,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CartPageController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\DeliveryController;
+use App\Http\Controllers\PayController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/cart', [CartPageController::class, 'index'])->name('cart');
@@ -24,10 +25,4 @@ Route::prefix('delivery')->name('delivery.')->group(function () {
     Route::post('/tariffs', [DeliveryController::class, 'tariffs'])->name('tariffs');
 });
 
-/*
-|--------------------------------------------------------------------------
-| ОПЛАТА (YooKassa) — закомментировано до подключения боевых доступов.
-|
-| Route::post('/pay_hook', [PayController::class, 'hook'])->name('pay.hook');
-|--------------------------------------------------------------------------
-*/
+Route::post('/pay_hook', [PayController::class, 'hook'])->name('pay.hook');
