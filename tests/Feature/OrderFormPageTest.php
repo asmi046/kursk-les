@@ -42,5 +42,36 @@ it('renders the order form page with delivery block', function () {
 
     $response = $this->actingAs($user, 'moonshine')->get("/les_admin_panel/resource/order-resource/order-form-page/{$order->id}");
 
-    $response->assertOk();
+    $response->assertOk()
+        ->assertSee('Ожидает оплаты');
+
+    expect($order->refresh()->payment_status_text)->toBe('Ожидает оплаты');
+});
+
+it('renders russian payment status on order detail page and syncs status text', function () {
+    $role = MoonshineUserRole::query()->create(['name' => 'Admin']);
+    $user = MoonshineUser::query()->create([
+        'name' => 'Admin',
+        'email' => 'admin@test.local',
+        'password' => bcrypt('secret'),
+        'moonshine_user_role_id' => $role->id,
+    ]);
+
+    $order = Order::query()->create([
+        'name' => 'Тест',
+        'phone' => '+79000000000',
+        'items_summ' => 100,
+        'delivery_price' => 0,
+        'total_summ' => 100,
+        'payment_status' => 'succeeded',
+    ]);
+
+    $this->actingAs($user, 'moonshine')
+        ->get("/les_admin_panel/resource/order-resource/order-detail-page/{$order->id}")
+        ->assertOk()
+        ->assertSee('Оплачен');
+
+    $order->update(['payment_status' => 'canceled']);
+
+    expect($order->refresh()->payment_status_text)->toBe('Отменён');
 });

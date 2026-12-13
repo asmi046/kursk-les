@@ -125,4 +125,17 @@ class YooKassaService
             default => $status,
         };
     }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function statusOptions(): array
+    {
+        return [
+            PaymentStatus::PENDING => self::statusText(PaymentStatus::PENDING),
+            PaymentStatus::WAITING_FOR_CAPTURE => self::statusText(PaymentStatus::WAITING_FOR_CAPTURE),
+            PaymentStatus::SUCCEEDED => self::statusText(PaymentStatus::SUCCEEDED),
+            PaymentStatus::CANCELED => self::statusText(PaymentStatus::CANCELED),
+        ];
+    }
 }

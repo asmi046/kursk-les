@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\YooKassaService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -30,6 +31,13 @@ class Order extends Model
         'delivery_price' => 'decimal:2',
         'total_summ' => 'decimal:2',
     ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (Order $order): void {
+            $order->payment_status_text = YooKassaService::statusText($order->payment_status ?: 'pending');
+        });
+    }
 
     public function items(): HasMany
     {

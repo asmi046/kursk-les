@@ -53,6 +53,14 @@ class SeoDataSeeder extends Seeder
                 // 'seoable_id' => 1,
                 // 'seoable_type' => "App\Models\Page"
             ],
+            [
+                'url' => 'cart/thanks',
+                'seo_title' => 'Спасибо за заказ',
+                'seo_description' => 'Спасибо за ваш заказ. Мы свяжемся с вами в ближайшее время.',
+                'page_title' => 'Спасибо за заказ',
+                // 'seoable_id' => 1,
+                // 'seoable_type' => "App\Models\Page"
+            ],
         ];
 
         DB::table('seo_data')->insert($data);

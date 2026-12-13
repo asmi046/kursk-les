@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\MoonShine\Resources\Order\Pages;
 
+use App\Models\Order;
 use App\MoonShine\Resources\Order\OrderResource;
 use App\MoonShine\Resources\OrderDelivery\OrderDeliveryResource;
 use App\MoonShine\Resources\OrderItem\OrderItemResource;
+use App\Services\YooKassaService;
 use MoonShine\Contracts\UI\FieldContract;
 use MoonShine\Laravel\Fields\Relationships\HasMany;
 use MoonShine\Laravel\Fields\Relationships\HasOne;
@@ -37,8 +39,11 @@ class OrderDetailPage extends DetailPage
             Number::make('Стоимость доставки', 'delivery_price'),
             Number::make('Итого', 'total_summ'),
             Text::make('ID платежа', 'payment_id'),
-            Text::make('Статус оплаты', 'payment_status'),
-            Text::make('Статус оплаты (текст)', 'payment_status_text'),
+            Text::make(
+                'Статус оплаты',
+                'payment_status',
+                fn (Order $original): ?string => YooKassaService::statusText($original->payment_status),
+            ),
             Text::make('Внешний ID заказа', 'external_order_id'),
             Text::make('ID сессии', 'session_id'),
             Date::make('Создан', 'created_at')->format('d.m.Y H:i'),

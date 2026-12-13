@@ -7,6 +7,7 @@ namespace App\MoonShine\Resources\Order\Pages;
 use App\MoonShine\Resources\Order\OrderResource;
 use App\MoonShine\Resources\OrderDelivery\OrderDeliveryResource;
 use App\MoonShine\Resources\OrderItem\OrderItemResource;
+use App\Services\YooKassaService;
 use MoonShine\Contracts\Core\TypeCasts\DataWrapperContract;
 use MoonShine\Contracts\UI\ComponentContract;
 use MoonShine\Contracts\UI\FieldContract;
@@ -18,6 +19,7 @@ use MoonShine\UI\Fields\Email;
 use MoonShine\UI\Fields\ID;
 use MoonShine\UI\Fields\Number;
 use MoonShine\UI\Fields\Phone;
+use MoonShine\UI\Fields\Select;
 use MoonShine\UI\Fields\Text;
 use MoonShine\UI\Fields\Textarea;
 
@@ -42,8 +44,8 @@ class OrderFormPage extends FormPage
                 Number::make('Стоимость доставки', 'delivery_price')->step(0.01),
                 Number::make('Итого', 'total_summ')->step(0.01),
                 Text::make('ID платежа', 'payment_id'),
-                Text::make('Статус оплаты', 'payment_status'),
-                Text::make('Статус оплаты (текст)', 'payment_status_text'),
+                Select::make('Статус оплаты', 'payment_status')
+                    ->options(YooKassaService::statusOptions()),
                 Text::make('Внешний ID заказа', 'external_order_id'),
                 Text::make('ID сессии', 'session_id'),
                 HasMany::make('Позиции заказа', 'items', resource: OrderItemResource::class)
