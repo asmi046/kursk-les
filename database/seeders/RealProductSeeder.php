@@ -523,6 +523,29 @@ class RealProductSeeder extends Seeder
                 'handle_exist' => false,
                 'rust_exist' => true,
             ],
+            [
+                'title' => '[ТЕСТ] Набор разделочных досок «3 в 1» с подставкой',
+                'description' => file_get_contents(public_path('tmp/shop/1706481110.html')),
+                'img' => '1706481110.webp',
+                'galery' => [
+                    ['img' => '1706481110.webp', 'title' => 'Набор разделочных досок — фото 1'],
+                    ['img' => '1056863165.webp', 'title' => 'Набор разделочных досок — фото 2'],
+                    ['img' => '1085872553.webp', 'title' => 'Набор разделочных досок — фото 3'],
+                ],
+                'slug' => 'test-nabor-razdelochnyh-dosok-3-v-1',
+                'price' => 1.00,
+                'old_price' => 1.00,
+                'model' => 'TEST-1706481110',
+                'type' => 'Разделочная доска',
+                'wigth' => '240 мм',
+                'height' => '24 мм',
+                'length' => '320 мм',
+                'weight' => '1.2 кг',
+                'material' => 'Массив дуба',
+                'color' => 'Коричневый',
+                'handle_exist' => false,
+                'rust_exist' => true,
+            ],
         ];
 
         foreach ($products as $data) {
