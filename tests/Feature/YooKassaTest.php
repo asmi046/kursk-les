@@ -80,9 +80,10 @@ test('checkout creates yookassa payment and returns confirmation url', function 
             $requestArray = $request->toArray();
 
             expect($requestArray['amount']['value'])->toBe('2350.00')
-                ->and($requestArray['receipt']['items'])->toHaveCount(2);
+                ->and($requestArray['receipt']['items'])->toHaveCount(2)
+                ->and($idempotenceKey)->toMatch('/^order-1-\d{5}$/');
 
-            return $idempotenceKey === 'order-1';
+            return true;
         })
         ->andReturn(new CreatePaymentResponse(fakeYooKassaPayment($paymentId, 'pending', $confirmationUrl)));
 

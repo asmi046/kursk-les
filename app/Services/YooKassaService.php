@@ -70,7 +70,8 @@ class YooKassaService
             }
         }
 
-        $payment = $this->client->createPayment($builder->build(), "order-{$order->id}");
+        $idempotenceKey = 'order-'.$order->id.'-'.random_int(10000, 99999);
+        $payment = $this->client->createPayment($builder->build(), $idempotenceKey);
 
         if ($payment === null) {
             throw new InvalidArgumentException('Не удалось создать платёж в ЮKassa.');
