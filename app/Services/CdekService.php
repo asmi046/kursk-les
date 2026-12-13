@@ -140,7 +140,7 @@ class CdekService
      */
     public function getBestTariffByMode(string|int $toCode, float|int $weightGrams, int $deliveryMode): ?array
     {
-        $weightKg = max(round((float) $weightGrams / 1000, 3), 0.1);
+        $weightKg = max(round((float) $weightGrams / 1000, 3), 1.0);
 
         $tariffs = $this->getAvailableTariffs([
             'from_location' => [

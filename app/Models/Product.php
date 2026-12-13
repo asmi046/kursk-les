@@ -52,7 +52,7 @@ class Product extends Model
         $value = (float) preg_replace('/[^0-9.]/', '', (string) $this->weight);
 
         if ($value <= 0) {
-            return 300.0;
+            return 1000.0;
         }
 
         return $value * 1000;

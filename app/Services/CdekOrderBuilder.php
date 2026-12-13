@@ -108,7 +108,7 @@ class CdekOrderBuilder
         $totalWeight = 0.0;
 
         foreach ($order->items as $item) {
-            $weight = (float) $item->weight_grams > 0 ? (float) $item->weight_grams : 300.0;
+            $weight = (float) $item->weight_grams > 0 ? (float) $item->weight_grams : 1000.0;
             $totalWeight += $weight * $item->quantity;
 
             $cdekItems[] = [
@@ -127,7 +127,7 @@ class CdekOrderBuilder
         return [
             [
                 'number' => 'PKG-'.$order->id,
-                'weight' => max(round($totalWeight / 1000, 3), 0.1),
+                'weight' => max(round($totalWeight / 1000, 3), 1.0),
                 'items' => $cdekItems,
             ],
         ];
