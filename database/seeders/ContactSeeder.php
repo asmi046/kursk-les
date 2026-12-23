@@ -101,7 +101,7 @@ class ContactSeeder extends Seeder
                 [
                     'name' => 'work_time',
                     'title' => 'Время работы',
-                    'value' => 'Пн-Пт 09:00 - 18:00',
+                    'value' => 'Пн–Пт 09:00–18:00',
                 ],
 
             ]

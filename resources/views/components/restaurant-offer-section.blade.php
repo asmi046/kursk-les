@@ -1,6 +1,6 @@
 <section class="restaurant-offer">
     <div class="container">
-        <x-breadcrumbs.main title="Эксклюзивное предложение для Кафэ и ресторанов"></x-breadcrumbs.main>
+        <x-breadcrumbs.main title="Эксклюзивное предложение для кафе и ресторанов"></x-breadcrumbs.main>
 
         <div class="restaurant-offer__block">
             @foreach($offers as $index => $offer)

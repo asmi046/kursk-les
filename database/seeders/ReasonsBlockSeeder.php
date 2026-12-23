@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use DB;
 use Illuminate\Database\Seeder;
+use Illuminate\Http\File;
 use Illuminate\Support\Facades\Storage;
 
 class ReasonsBlockSeeder extends Seeder
@@ -35,7 +36,7 @@ class ReasonsBlockSeeder extends Seeder
                 'group' => 'reasons',
                 'key' => 'reason-2',
                 'title' => 'Профессиональное оборудование',
-                'value' => 'Наше производство оснащено современными высокоточными станками, ЧПУ покрасочными камерами и логистическим терминалом, что обеспечивает непрерывный техпроцесс и высокое качество сервиса для наших клиентов.',
+                'value' => 'Наше производство оснащено современными высокоточными станками с ЧПУ, покрасочными камерами и логистическим терминалом, что обеспечивает непрерывный техпроцесс и высокое качество сервиса для наших клиентов.',
                 'icon' => null,
                 'img' => null,
                 'order' => 3,
@@ -104,7 +105,7 @@ class ReasonsBlockSeeder extends Seeder
         foreach ($files as $file) {
             $sourcePath = public_path('tmp/reasons/'.$file);
             if (file_exists($sourcePath)) {
-                Storage::disk('public')->putFileAs('reasons', new \Illuminate\Http\File($sourcePath), $file);
+                Storage::disk('public')->putFileAs('reasons', new File($sourcePath), $file);
             }
         }
     }

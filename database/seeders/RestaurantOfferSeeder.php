@@ -2,11 +2,10 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Storage;
-
 use DB;
+use Illuminate\Database\Seeder;
+use Illuminate\Http\File;
+use Illuminate\Support\Facades\Storage;
 
 class RestaurantOfferSeeder extends Seeder
 {
@@ -19,7 +18,7 @@ class RestaurantOfferSeeder extends Seeder
                 'group' => 'restaurant_offer',
                 'key' => 'offer-1',
                 'title' => null,
-                'value' => 'Наша продукция создается на собственном производстве, что позволяет соблюдать сроки исполнения заказа и предоставлять скидки для оптовых заказчиков',
+                'value' => 'Наша продукция создается на собственном производстве, что позволяет соблюдать сроки исполнения заказа и предоставлять скидки для оптовых заказчиков.',
                 'img' => 'restaurant/p_1.webp',
                 'icon' => null,
                 'order' => 1,
@@ -28,7 +27,7 @@ class RestaurantOfferSeeder extends Seeder
                 'group' => 'restaurant_offer',
                 'key' => 'offer-2',
                 'title' => null,
-                'value' => 'Высокое качество продукции мы гарантируем за счет использования высококачественной древесины, соответствующей требованиям просушки, хранящейся в соответствующих условиях и тщательно проработанной технологии производства',
+                'value' => 'Высокое качество продукции мы гарантируем за счет использования высококачественной древесины, соответствующей требованиям просушки, хранящейся в соответствующих условиях, и тщательно проработанной технологии производства.',
                 'img' => 'restaurant/p_2.webp',
                 'icon' => null,
                 'order' => 2,
@@ -37,7 +36,7 @@ class RestaurantOfferSeeder extends Seeder
                 'group' => 'restaurant_offer',
                 'key' => 'offer-3',
                 'title' => null,
-                'value' => 'Нестандартные решения нам тоже по силам. Вместе с заказчиком мы разрабатываем уникальную форму, брендируем фирменным клеймом ресторана, создаем наборы, соответствующие концепции компании',
+                'value' => 'Нестандартные решения нам тоже по силам. Вместе с заказчиком мы разрабатываем уникальную форму, брендируем фирменным клеймом ресторана, создаем наборы, соответствующие концепции компании.',
                 'img' => 'restaurant/p_3.webp',
                 'icon' => null,
                 'order' => 3,
@@ -72,7 +71,7 @@ class RestaurantOfferSeeder extends Seeder
 
         foreach ($files as $path => $source) {
             if (file_exists($source)) {
-                Storage::disk('public')->putFileAs(dirname($path), new \Illuminate\Http\File($source), basename($path));
+                Storage::disk('public')->putFileAs(dirname($path), new File($source), basename($path));
             }
         }
     }

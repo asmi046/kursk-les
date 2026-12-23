@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\ContentBlock;
-use Illuminate\Http\Request;
 
 class RestaurantOfferController extends Controller
 {
@@ -12,7 +11,7 @@ class RestaurantOfferController extends Controller
         $offers = ContentBlock::group('restaurant_offer');
 
         return view('restaurant-offer', [
-            'title' => 'Эксклюзивное предложение для Кафэ и ресторанов',
+            'title' => 'Эксклюзивное предложение для кафе и ресторанов',
             'offers' => $offers,
         ]);
     }

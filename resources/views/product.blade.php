@@ -75,7 +75,7 @@
                             <span class="product__specs-value">{{ preg_replace('/[^0-9.]/', '', $product->height) }}</span>
                         </li>
                         <li class="product__specs-row">
-                            <span class="product__specs-label">Количество в упаковке, шт</span>
+                            <span class="product__specs-label">Количество в упаковке, шт.</span>
                             <span class="product__specs-value">1</span>
                         </li>
                     </ul>

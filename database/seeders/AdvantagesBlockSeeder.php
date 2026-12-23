@@ -2,10 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
-
 use DB;
+use Illuminate\Database\Seeder;
 
 class AdvantagesBlockSeeder extends Seeder
 {
@@ -16,7 +14,7 @@ class AdvantagesBlockSeeder extends Seeder
                 'group' => 'advantages',
                 'key' => 'adv-natural',
                 'title' => 'Натуральные<br>материалы',
-                'value' => 'Для производства наших разделочных и сервировочных досок мы используем только экологически чистые материалы безопасные для человека.',
+                'value' => 'Для производства наших разделочных и сервировочных досок мы используем только экологически чистые материалы, безопасные для человека.',
                 'icon' => '#icon-adv-natural',
                 'img' => null,
                 'order' => 1,
@@ -25,7 +23,7 @@ class AdvantagesBlockSeeder extends Seeder
                 'group' => 'advantages',
                 'key' => 'adv-exclusiv',
                 'title' => 'Эксклюзивный<br>дизайн',
-                'value' => 'Каждое изделие в нашем интернет магазине это произведение столярного искусства за которым стоит кропотливая работа мастера.',
+                'value' => 'Каждое изделие в нашем интернет-магазине — это произведение столярного искусства, за которым стоит кропотливая работа мастера.',
                 'icon' => '#icon-adv-exclusiv',
                 'img' => null,
                 'order' => 2,
@@ -34,7 +32,7 @@ class AdvantagesBlockSeeder extends Seeder
                 'group' => 'advantages',
                 'key' => 'adv-dolgov',
                 'title' => 'Долговечность<br>изделий',
-                'value' => 'Благодаря качеству исполнения, качеств сырья и материалов наши изделия будут радовать Вас долгие годы. Сделайте подарок себе и близким!',
+                'value' => 'Благодаря качеству исполнения, качеству сырья и материалов наши изделия будут радовать Вас долгие годы. Сделайте подарок себе и близким!',
                 'icon' => '#icon-adv-dolgov',
                 'img' => null,
                 'order' => 3,
