@@ -18,7 +18,8 @@ class CategoryProductSeeder extends Seeder
 
         $mapping = [
             'Набор разделочных досок' => [$nabory?->id, $razdel?->id],
-            'Сувенирная разделочная доска' => [$razdel?->id, $torc?->id],
+            'Сувенирная разделочная доска с подставкой' => [$razdel?->id, $podstavki?->id],
+            'Сувенирная разделочная доска' => [$razdel?->id],
             'Разделочная доска' => [$razdel?->id],
             'Торцевая доска' => [$torc?->id, $razdel?->id],
             'Подставка под горячее' => [$podstavki?->id],
