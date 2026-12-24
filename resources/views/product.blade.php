@@ -82,6 +82,12 @@
                 </div>
 
                 <aside class="product__buy">
+                    <div class="product__price">
+                        <span class="product__price-current">{{ number_format($product->price, 0, '', ' ') }} ₽</span>
+                        @if ($product->old_price > $product->price)
+                            <span class="product__price-old">{{ number_format($product->old_price, 0, '', ' ') }} ₽</span>
+                        @endif
+                    </div>
                     <div class="product__buy-top">
                         <div class="product__qty" data-qty-group>
                             <button class="product__qty-btn" type="button" data-qty="-">−</button>

@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Product;
+use App\Models\SeoData;
 use Illuminate\Database\Seeder;
 use Illuminate\Http\File;
 use Illuminate\Support\Facades\Storage;
@@ -258,7 +259,7 @@ class RealProductSeeder extends Seeder
                 'description' => file_get_contents(public_path('tmp/shop/4469469233.html')),
                 'img' => '4469469233.webp',
                 'slug' => 'nabor-razdelochnyh-dosok-2-v-1-oval-4469469233',
-                'price' => 2141.00,
+                'price' => 2395.00,
                 'old_price' => 16990.00,
                 'model' => '4469469233',
                 'type' => 'Разделочная доска',
@@ -294,7 +295,7 @@ class RealProductSeeder extends Seeder
                 'description' => file_get_contents(public_path('tmp/shop/4469470004.html')),
                 'img' => '4469470004.webp',
                 'slug' => 'suvenirnaya-razdelochnaya-doska-figurnaya-4469470004',
-                'price' => 2184.00,
+                'price' => 2449.00,
                 'old_price' => 16990.00,
                 'model' => '4469470004',
                 'type' => 'Разделочная доска',
@@ -456,7 +457,7 @@ class RealProductSeeder extends Seeder
                 'description' => file_get_contents(public_path('tmp/shop/5438174285.html')),
                 'img' => '5438174285.webp',
                 'slug' => 'suvenirnaya-razdelochnaya-doska-oval-5438174285',
-                'price' => 2360.00,
+                'price' => 2385.00,
                 'old_price' => 5087.00,
                 'model' => '5438174285',
                 'type' => 'Разделочная доска',
@@ -550,7 +551,16 @@ class RealProductSeeder extends Seeder
 
         foreach ($products as $data) {
             $data['colors'] ??= ['Классический', 'Коричневый', 'Шоколадный', 'Графит'];
-            Product::create($data);
+            $product = Product::create($data);
+
+            SeoData::firstOrCreate(
+                ['url' => 'product/'.$product->slug],
+                [
+                    'seo_title' => $product->title,
+                    'seo_description' => $product->title.' — купить в компании «КурскЛес». '.$product->material.', '.$product->type.'.',
+                    'page_title' => '',
+                ]
+            );
         }
     }
 

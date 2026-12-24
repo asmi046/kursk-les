@@ -192,6 +192,26 @@
         gap: 20px;
     }
 
+    &__price {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+
+        &-current {
+            font-family: $main_fonts;
+            font-weight: $fw_black;
+            font-size: 28px;
+            color: $black_color;
+        }
+
+        &-old {
+            font-family: $main_fonts;
+            font-size: $fs_base;
+            color: $gray_border_color;
+            text-decoration: line-through;
+        }
+    }
+
     &__buy-top {
         display: flex;
         gap: 30px;
